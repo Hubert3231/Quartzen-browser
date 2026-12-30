@@ -816,7 +816,6 @@ main.append(
   el('div',{class:'t'},'Kształt kart'),tabCards(),
   el('div',{class:'t'},'Ikony w aplikacji'),iconCards(),
   el('div',{class:'t'},'Kolory i układ'),
-  row('Kształt paska wyszukiwania i podpowiedzi','',select('SearchShape',[['round','Zaokrąglony'],['soft','Lekko zaokrąglony']])),
   row('Kolor akcentu','Wybierz gotowy kolor albo własny.',accents()),
   row('Motyw stron internetowych','Strony, które to obsługują, pokażą się w jasnym lub ciemnym wyglądzie niezależnie od systemu.',select('PageTheme',[['auto','Zgodny z systemem'],['light','Jasny'],['dark','Ciemny']])),
   row('Gęstość paska','Wysokość paska z adresem.',select('Density',[['compact','Kompaktowy'],['normal','Normalny'],['comfy','Przestronny']])),

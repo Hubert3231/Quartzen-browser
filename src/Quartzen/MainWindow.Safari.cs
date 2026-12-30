@@ -21,7 +21,7 @@ partial class MainWindow
         address.MaxHeight = on ? 44 : 38;
         if (!on) return;
         address.MinHeight = 44;
-        address.CornerRadius = new System.Windows.CornerRadius(S.SearchShape == "soft" ? 11 : 22);
+        if (S.SearchShape == "auto") address.CornerRadius = new System.Windows.CornerRadius(22);
         SidePanel.Margin = new System.Windows.Thickness(10);
         SidePanel.CornerRadius = new System.Windows.CornerRadius(18);
         SizeIslandButtons();

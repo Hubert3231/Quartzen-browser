@@ -905,7 +905,6 @@ public partial class MainWindow
             ab.HorizontalAlignment = HorizontalAlignment.Stretch;
             ab.MinHeight = lumen ? 40 : flo ? 38 : prisma ? 36 : 32;
             ab.CornerRadius = ShapeRadius(lumen ? new CornerRadius(14) : flo ? new CornerRadius(11) : prisma ? new CornerRadius(20) : _abRadius.Value);
-            ab.CornerRadius = new CornerRadius(S.SearchShape == "soft" ? 9 : 22);
             ApplyIslands(ab);
             if (_fill != null) _fill.CornerRadius = ab.CornerRadius;
             AddressBox.FontSize = top ? 14.5 : 13.5;

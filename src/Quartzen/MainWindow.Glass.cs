@@ -11,7 +11,7 @@ partial class MainWindow
     internal static void GlassLayout(Settings s)
     {
         SafariLayout(s);
-        s.TabStyle = "float"; s.SearchShape = "round"; s.ShowTitle = false;
+        s.TabStyle = "float"; s.SearchShape = "pill"; s.ShowTitle = false;
         s.ToolbarRight = new List<string> { "share", "download", "newtab", "overview", "menu" };
     }
 

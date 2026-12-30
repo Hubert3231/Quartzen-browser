@@ -121,9 +121,6 @@ public partial class MainWindow
             slide.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(0, TimeSpan.FromMilliseconds(220)) { EasingFunction = ease });
             card2.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)));
         }
-        var soft = S.SearchShape == "soft";
-        ((Border)_sugPopup.Child).CornerRadius = new CornerRadius(soft ? 10 : 22);
-        foreach (var r in _sugPanel.Children.OfType<Border>()) r.CornerRadius = new CornerRadius(soft ? 6 : 16);
         _sugPopup.IsOpen = true;
     }
 

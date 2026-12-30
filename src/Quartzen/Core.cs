@@ -96,7 +96,6 @@ internal sealed class Settings
     public bool GlassAll { get; set; }
     public bool SafariSeen { get; set; }
     public bool GlassSeen { get; set; }
-    public string SearchShape { get; set; } = "round";
     public bool Transparency { get; set; } = true;       // szkło w każdym motywie
     public int GlassDim { get; set; } = 15;             // przyciemnienie szkła 0-100
     public bool Animations { get; set; } = true;
@@ -265,7 +264,6 @@ internal sealed class Settings
             MainWindow.SafariLayout(this);
         }
         if (UiStyle == "safari" && IconPack == "line") IconPack = "safari";
-        if (SearchShape is not ("round" or "soft")) SearchShape = "round";
         if (!GlassSeen)
         {
             GlassSeen = true;
