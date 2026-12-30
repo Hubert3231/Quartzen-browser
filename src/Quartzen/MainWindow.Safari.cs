@@ -29,6 +29,7 @@ partial class MainWindow
 
     private void SizeIslandButtons()
     {
+        HookIslandMotion();
         if (S.UiStyle is not ("safari" or "glass")) return;
         foreach (var panel in new[] { ToolLeft, ToolRight })
             foreach (var child in panel.Children)

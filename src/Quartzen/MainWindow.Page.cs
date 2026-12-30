@@ -66,7 +66,7 @@ window.__gbSelector = () => {
         try
         {
             cw.NavigationStarting += (_, e) => cw.Settings.IsScriptEnabled = !Marks.ContainsKey("noscript:" + (Uri.TryCreate(e.Uri, UriKind.Absolute, out var u) ? u.Host : ""));
-            cw.DOMContentLoaded += (_, _) => ApplyMarks(cw);
+            cw.DOMContentLoaded += (_, _) => { DarkAllPages = S.DarkAll; ApplyMarks(cw); };
             cw.NavigationCompleted += (_, _) => ApplyMarks(cw);
             cw.ContextMenuRequested += (_, e) => AddPageMenu(tab, cw, e);
             await cw.AddScriptToExecuteOnDocumentCreatedAsync(PageToolsJs);
@@ -74,12 +74,14 @@ window.__gbSelector = () => {
         catch { }
     }
 
+    private static bool DarkAllPages;
+
     private static async void ApplyMarks(CoreWebView2 cw)
     {
         try
         {
             var url = cw.Source;
-            if (Uri.TryCreate(url, UriKind.Absolute, out var u) && Marks.ContainsKey("dark:" + u.Host))
+            if (Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Host != "gb.internal" && (Marks.ContainsKey("dark:" + u.Host) || DarkAllPages))
                 await cw.ExecuteScriptAsync("window.__gbDark?.()");
             if (Marks.TryGetValue(HideKey(url), out var hidden))
                 foreach (var s in hidden.ToList()) await cw.ExecuteScriptAsync($"window.__gbHide?.({JsonSerializer.Serialize(s)})");

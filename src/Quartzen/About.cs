@@ -66,10 +66,10 @@ internal sealed class AboutWindow : Window
         panel.Children.Add(Text(AppData.Portable ? "Wersja przenośna" : "Wersja zainstalowana", 12, dim, null, 2));
         panel.Children.Add(Text("Autor: Hubert3231 (GitHub)", 13, fg, FontWeights.SemiBold, 16));
         panel.Children.Add(Text("Stworzone z pomocą Claude AI (Anthropic)", 12, dim, null, 3));
-        var link = new Hyperlink(new Run("github.com/Hubert3231/Quartzen")) { Foreground = new SolidColorBrush(accent) };
+        var link = new Hyperlink(new Run("github.com/Hubert3231/Quartzen-browser")) { Foreground = new SolidColorBrush(accent) };
         link.Click += (_, _) =>
         {
-            try { Process.Start(new ProcessStartInfo("https://github.com/Hubert3231/Quartzen") { UseShellExecute = true }); } catch { }
+            try { Process.Start(new ProcessStartInfo("https://github.com/Hubert3231/Quartzen-browser") { UseShellExecute = true }); } catch { }
         };
         panel.Children.Add(new TextBlock(link) { FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0) });
         panel.Children.Add(close);

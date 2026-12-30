@@ -96,6 +96,8 @@ internal sealed class Settings
     public bool GlassAll { get; set; }
     public bool SafariSeen { get; set; }
     public bool GlassSeen { get; set; }
+    public bool NavCollapsed { get; set; }
+    public bool DarkAll { get; set; }
     public bool Transparency { get; set; } = true;       // szkło w każdym motywie
     public int GlassDim { get; set; } = 15;             // przyciemnienie szkła 0-100
     public bool Animations { get; set; } = true;
@@ -160,7 +162,7 @@ internal sealed class Settings
     public string TabLayout { get; set; } = "top";            // top, side
     public bool SideCompact { get; set; } = false;
     public bool AutoUpdateCheck { get; set; } = true;
-    public string UpdateRepo { get; set; } = "Hubert3231/Quartzen";
+    public string UpdateRepo { get; set; } = "Hubert3231/Quartzen-browser";
     public string SkippedVersion { get; set; } = "";
     public List<ProfileInfo> Profiles { get; set; } = new();
     public List<CustomTheme> CustomThemes { get; set; } = new();
@@ -285,7 +287,7 @@ internal sealed class Settings
         CustomThemes ??= new();
         if (!new[] { "top", "side" }.Contains(TabLayout)) TabLayout = "top";
         if (!new[] { "none", "basic", "balanced", "strict" }.Contains(TrackingLevel)) TrackingLevel = "balanced";
-        UpdateRepo = string.IsNullOrWhiteSpace(UpdateRepo) || UpdateRepo.EndsWith("-browser-ultimate", StringComparison.OrdinalIgnoreCase) ? "Hubert3231/Quartzen" : UpdateRepo.Trim();
+        UpdateRepo = string.IsNullOrWhiteSpace(UpdateRepo) || UpdateRepo.EndsWith("-browser-ultimate", StringComparison.OrdinalIgnoreCase) || UpdateRepo.EndsWith("/Quartzen", StringComparison.OrdinalIgnoreCase) ? "Hubert3231/Quartzen-browser" : UpdateRepo.Trim();
     }
 
     public static readonly Dictionary<string, string> Langs = new()
