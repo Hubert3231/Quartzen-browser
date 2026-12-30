@@ -56,12 +56,14 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
     private const string GlassNewTabCss = "body{background:url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%236f89b8'/><stop offset='.55' stop-color='%23e9c6cf'/><stop offset='.56' stop-color='%238f93b4'/><stop offset='1' stop-color='%231c2b52'/></linearGradient></defs><rect width='1600' height='900' fill='url(%23s)'/><path d='M0 520L210 330L330 420L560 230L760 430L900 350L1080 470L1300 270L1600 500Z' fill='%23485b88'/><path d='M480 298L560 230L635 305L590 290L555 320L525 285ZM1235 327L1300 270L1370 325L1310 310L1285 340Z' fill='%23eef0f8'/><path d='M0 500Q300 440 620 505T1200 490T1600 480V520H0Z' fill='%2322345c'/></svg>\") center/cover fixed!important}" +
         "#abg{display:none}#f,#q,#sg{border-radius:28px!important}.tile{border-radius:24px!important;backdrop-filter:blur(14px)}";
 
-    // Ustawienia jak w macOS: zakładki u góry, treść w jednej kolumnie.
-    private const string SettingsCss = "div:has(>nav){display:block!important;max-width:860px!important;margin:0 auto!important;padding:0 16px!important}" +
-        "nav{position:sticky!important;top:0!important;z-index:5;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:6px!important;max-height:none!important;border-radius:0 0 24px 24px!important;backdrop-filter:blur(30px);margin-bottom:20px}" +
-        "nav h1{width:100%;text-align:center;margin:0}#ssearch{width:100%;max-width:340px}.ng{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:4px}" +
-        ".ng>div{display:contents}nav a{border-radius:999px!important;border:0!important;padding:6px 14px!important}" +
-        "main{width:100%!important;max-width:none!important}section.panel{margin-bottom:18px!important;border-radius:24px!important}";
+    // Menu z lewej w kształcie pływającej karty i wyszukiwarka-kapsuła.
+    private const string SettingsCss = "nav{top:16px!important;padding:18px 12px!important;border-radius:32px!important;border:1px solid rgba(128,128,128,.22);box-shadow:0 14px 40px rgba(0,0,0,.14)!important;backdrop-filter:blur(28px);gap:4px!important}" +
+        "nav h1{text-align:center;font-size:19px;margin:0 0 10px}" +
+        "nav a{border:0!important;border-radius:999px!important;padding:9px 16px!important;transition:transform .2s,background .2s}" +
+        "nav a:hover{transform:translateX(4px);background:rgba(128,128,128,.14)}" +
+        "#ssearch{height:44px;box-sizing:border-box;width:100%;border-radius:999px!important;padding:0 16px 0 44px!important;border:1px solid rgba(128,128,128,.28)!important;background:rgba(128,128,128,.12) url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>\") 15px center/18px no-repeat!important;margin-bottom:14px;transition:box-shadow .2s}" +
+        "#ssearch:focus{outline:0;box-shadow:0 0 0 4px rgba(10,132,255,.35)}" +
+        "section.panel{border-radius:32px!important;padding:28px 30px!important;margin-bottom:20px!important;border:1px solid rgba(128,128,128,.18)}";
 
     private static string Render(string title, Settings s, string css, string body, string script, object data) =>
         Shell.Replace("%%TITLE%%", title).Replace("%%VARS%%", Themes.CssVars(s)).Replace("%%CSS%%", s.UiStyle is "safari" or "glass" ? css + SafariCss : css)
