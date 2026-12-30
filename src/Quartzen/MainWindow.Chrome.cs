@@ -788,6 +788,9 @@ public partial class MainWindow
         stack.Children.Add(MenuRow("Historia", "Ctrl+H", () => _ = AddTabAsync("gb://history"), popup));
         stack.Children.Add(MenuRow("Pobieranie", "Ctrl+J", ShowDownloads, popup));
         stack.Children.Add(MenuRow("Hasła", "", ShowPasswords, popup));
+        stack.Children.Add(MenuRow("Lista czytelnicza", "", () => _ = AddTabAsync("gb://reading"), popup));
+        stack.Children.Add(MenuRow("Grupy kart", "", () => _ = AddTabAsync("gb://collections"), popup));
+        stack.Children.Add(MenuRow("Notatnik", "", ShowNotepad, popup));
         if (_media != null && _mediaTab != null) stack.Children.Add(MenuRow("Odtwarzacz mediów", "", ShowMedia, popup));
         if (_upd != null) stack.Children.Add(MenuRow("Dostępna aktualizacja " + _upd.Version, "", ShowUpdateFound, popup));
         stack.Children.Add(MenuSep());
@@ -796,7 +799,6 @@ public partial class MainWindow
             MenuRow("Czytaj stronę na głos / zatrzymaj", "", ReadAloud, popup),
             MenuRow("Kopiuj adresy wszystkich kart", "", CopyAllLinks, popup),
             MenuRow("Zamknij nieużywane karty…", "", CloseIdleTabs, popup),
-            MenuRow("Notatnik", "", ShowNotepad, popup),
             MenuRow("Prędkość filmu (kliknij, by zmienić)", "", CycleVideoSpeed, popup),
             MenuRow(_eyeTimer == null ? "Przerwa dla oczu co 20 min: włącz" : "Przerwa dla oczu: wyłącz", "", ToggleEyeBreak, popup),
             MenuRow(S.DarkAll ? "Ciemne strony: wyłącz" : "Ciemne strony: włącz", "", ToggleDarkAll, popup),
@@ -814,9 +816,7 @@ public partial class MainWindow
         stack.Children.Add(MenuSection("Czytanie i kolekcje", false, new UIElement[]
         {
             MenuRow("Widok czytnika", "", () => ToggleReader(), popup),
-            MenuRow("Lista czytelnicza", "", () => _ = AddTabAsync("gb://reading"), popup),
             MenuRow("Dodaj do listy czytelniczej", "", () => AddToReadingList(MenuBtn), popup),
-            MenuRow("Kolekcje kart", "", () => _ = AddTabAsync("gb://collections"), popup),
             MenuRow("Zapisz karty jako kolekcję", "", () => SaveCollection(), popup),
         }));
         stack.Children.Add(MenuSection("Wygląd", false, new UIElement[]
