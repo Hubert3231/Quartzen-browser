@@ -88,7 +88,7 @@ internal static class Themes
         }),
         With(DG("q-liquid", "Glass – Liquid", "Szkło o granatowym odcieniu", "#FF1B2A55", "#3b5aa8", "#7a6bb5", "#24487a", "#0d1736"), t =>
         {
-            t.Glass = true; t.Opaque = false; t.Fg = "#FFFFFFFF"; t.Bar = "#995A75B0"; t.Tool = "#804A66A6"; t.Field = "#40FFFFFF"; t.FieldBorder = "#59FFFFFF"; t.TabSel = "#59FFFFFF"; t.TabIdle = "#1FFFFFFF"; t.Panel = "#D9405788";
+            t.Glass = true; t.Opaque = false; t.Fg = "#FFFFFFFF"; t.Bar = "#665A75B0"; t.Tool = "#524A66A6"; t.Field = "#40FFFFFF"; t.FieldBorder = "#59FFFFFF"; t.TabSel = "#59FFFFFF"; t.TabIdle = "#1FFFFFFF"; t.Panel = "#D9405788";
         }),
         With(DG("glass-clear", "Szyba", "Prawie całkiem przezroczysty", "#FF1A2030", "#2f4fa0", "#5a2f9a", "#1f7a8a", "#10162a"), t =>
         {

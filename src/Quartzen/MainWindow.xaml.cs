@@ -316,7 +316,7 @@ public partial class MainWindow : Window
         var pinned = visible.Count(t => t.Pinned);
         var normal = visible.Count - pinned;
         var available = RootGrid.ActualWidth - (S.UiStyle is "lumen" or "float" or "safari" or "glass" ? 70 : 252) - chips - pinned * 44;
-        var max = S.UiStyle == "glass" ? 190.0 : S.UiStyle == "safari" ? 4000.0 : S.UiStyle == "float" ? 200.0 : S.UiStyle == "lumen" ? 420.0 : S.TabWidth switch { "narrow" => 150.0, "wide" => 280.0, _ => 210.0 };
+        var max = S.UiStyle == "glass" ? 4000.0 : S.UiStyle == "safari" ? 4000.0 : S.UiStyle == "float" ? 200.0 : S.UiStyle == "lumen" ? 420.0 : S.TabWidth switch { "narrow" => 150.0, "wide" => 280.0, _ => 210.0 };
         var w = normal > 0 ? Math.Clamp(available / normal, 52, max) : max;
 
         foreach (var t in visible)

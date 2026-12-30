@@ -56,6 +56,13 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
     private const string GlassNewTabCss = "body{background:url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%236f89b8'/><stop offset='.55' stop-color='%23e9c6cf'/><stop offset='.56' stop-color='%238f93b4'/><stop offset='1' stop-color='%231c2b52'/></linearGradient></defs><rect width='1600' height='900' fill='url(%23s)'/><path d='M0 520L210 330L330 420L560 230L760 430L900 350L1080 470L1300 270L1600 500Z' fill='%23485b88'/><path d='M480 298L560 230L635 305L590 290L555 320L525 285ZM1235 327L1300 270L1370 325L1310 310L1285 340Z' fill='%23eef0f8'/><path d='M0 500Q300 440 620 505T1200 490T1600 480V520H0Z' fill='%2322345c'/></svg>\") center/cover fixed!important}" +
         "#abg{display:none}#f,#q,#sg{border-radius:28px!important}.tile{border-radius:24px!important;backdrop-filter:blur(14px)}";
 
+    // Ustawienia jak w macOS: zakładki u góry, treść w jednej kolumnie.
+    private const string SettingsCss = "div:has(>nav){display:block!important;max-width:860px!important;margin:0 auto!important;padding:0 16px!important}" +
+        "nav{position:sticky!important;top:0!important;z-index:5;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:6px!important;max-height:none!important;border-radius:0 0 24px 24px!important;backdrop-filter:blur(30px);margin-bottom:20px}" +
+        "nav h1{width:100%;text-align:center;margin:0}#ssearch{width:100%;max-width:340px}.ng{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:4px}" +
+        ".ng>div{display:contents}nav a{border-radius:999px!important;border:0!important;padding:6px 14px!important}" +
+        "main{width:100%!important;max-width:none!important}section.panel{margin-bottom:18px!important;border-radius:24px!important}";
+
     private static string Render(string title, Settings s, string css, string body, string script, object data) =>
         Shell.Replace("%%TITLE%%", title).Replace("%%VARS%%", Themes.CssVars(s)).Replace("%%CSS%%", s.UiStyle is "safari" or "glass" ? css + SafariCss : css)
              .Replace("%%BODY%%", body).Replace("%%SCRIPT%%", script).Replace("%%DATA%%", JsonSerializer.Serialize(data));
@@ -815,6 +822,9 @@ main.append(
   el('div',{class:'t'},'Styl interfejsu'),styleCards(),el('div',{class:'t'},'Motyw'),el('div',{id:'themeBox'},themeCards()),
   el('div',{class:'t'},'Kształt kart'),tabCards(),
   el('div',{class:'t'},'Ikony w aplikacji'),iconCards(),
+  el('div',{class:'t'},'Moje kompozycje'),
+  row('Zapisz obecny wygląd','Styl, motyw, kolor, tapeta i szkło.',btn('Zapisz…',()=>post({t:'look-save'}))),
+  ...(S.Looks||[]).map((l,i)=>row(l.Name,'',el('div',{},btn('Użyj',()=>post({t:'look-apply',i:i})),btn('Usuń',()=>post({t:'look-del',i:i}))))),
   el('div',{class:'t'},'Kolory i układ'),
   row('Kolor akcentu','Wybierz gotowy kolor albo własny.',accents()),
   row('Motyw stron internetowych','Strony, które to obsługują, pokażą się w jasnym lub ciemnym wyglądzie niezależnie od systemu.',select('PageTheme',[['auto','Zgodny z systemem'],['light','Jasny'],['dark','Ciemny']])),
@@ -936,7 +946,7 @@ window.onMsg=m=>{if(m.t==='shortcuts'){D.shortcuts=m.items;if(window.__scSet)win
  if(m.t==='wall'){S.Wallpaper=m.wallpaper;S.WallpaperFile=m.file;S.WallpaperVer=m.ver;const wb=document.getElementById('wallBox');if(wb)wb.replaceChildren(wallCards());}};
 post({t:'ext-list'});
 """;
-        return Render("Ustawienia", s, css, body, script, data);
+        return Render("Ustawienia", s, css + SettingsCss, body, script, data);
     }
 
     // ================= ZAKŁADKI =================

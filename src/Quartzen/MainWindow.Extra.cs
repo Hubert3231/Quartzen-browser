@@ -303,6 +303,9 @@ public partial class MainWindow
             case "store-load": case "store-install": case "store-remove": case "store-toggle":
             case "store-apply": case "store-theme": case "store-wall": case "store-links":
                 return HandleStoreMessage(cw, type, r);
+            case "look-save": case "look-apply": case "look-del":
+                HandleLook(cw, type, r);
+                return true;
             case "glass-reapply":
                 ApplyEverywhere();
                 PushToInternal(new { t = "glass", text = Dwm.LastInfo });
