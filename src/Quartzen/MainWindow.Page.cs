@@ -68,6 +68,7 @@ window.__gbSelector = () => {
             cw.NavigationStarting += (_, e) => cw.Settings.IsScriptEnabled = !Marks.ContainsKey("noscript:" + (Uri.TryCreate(e.Uri, UriKind.Absolute, out var u) ? u.Host : ""));
             cw.DOMContentLoaded += (_, _) => { DarkAllPages = S.DarkAll; ApplyMarks(cw); };
             cw.NavigationCompleted += (_, _) => ApplyMarks(cw);
+            cw.NavigationCompleted += async (_, _) => { await Task.Delay(800); await CaptureThumbAsync(tab); };
             cw.ContextMenuRequested += (_, e) => AddPageMenu(tab, cw, e);
             await cw.AddScriptToExecuteOnDocumentCreatedAsync(PageToolsJs);
         }
@@ -135,6 +136,11 @@ window.__gbSelector = () => {
                 var note = Ask("Notatka (zobaczysz ją po najechaniu)", "");
                 if (!string.IsNullOrWhiteSpace(note)) _ = Mark("#9fd8ff", note);
             });
+        }
+        if (e.ContextMenuTarget.Kind == CoreWebView2ContextMenuTargetKind.Image && e.ContextMenuTarget.HasSourceUri)
+        {
+            var src = e.ContextMenuTarget.SourceUri;
+            Add("Pobierz obraz", () => _ = SaveImageAsync(src, url));
         }
         Add("Ukryj ten element", async () =>
         {

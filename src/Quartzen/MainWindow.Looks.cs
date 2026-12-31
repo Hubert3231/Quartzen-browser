@@ -13,7 +13,7 @@ public class Look
 partial class MainWindow
 {
     private static readonly string[] LookKeys = { "UiStyle", "Theme", "Accent", "Wallpaper", "WallpaperPath", "WallpaperImage",
-        "Glass", "GlassKind", "GlassDim", "GlassAll", "Transparency", "SearchShape", "TabStyle", "IconPack", "Density", "CustomThemes" };
+        "Glass", "GlassKind", "GlassDim", "GlassAll", "Transparency", "SearchShape", "TabStyle", "IconPack", "Density", "TimeWallpaper", "CustomThemes" };
 
     private void HandleLook(CoreWebView2 cw, string type, JsonElement r)
     {

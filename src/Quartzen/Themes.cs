@@ -84,11 +84,11 @@ internal static class Themes
         }),
         With(LG("q-classic", "Glass – Classic", "Jasny, matowy", "#FFDDE0EA", "#8fa3c9", "#e8c9d6", "#4a5f8c", "#d9dce6"), t =>
         {
-            t.Glass = false; t.Opaque = true; t.Fg = "#FF1D2433"; t.Bar = "#FFD5D8E2"; t.Tool = "#FFDDE0E9"; t.Field = "#FFC6CAD6"; t.FieldBorder = "#59FFFFFF"; t.TabSel = "#FFF4F5F9"; t.TabIdle = "#FFCDD1DC"; t.Panel = "#FFE4E6EE";
+            t.Glass = false; t.Opaque = true; t.Fg = "#FF1D1D1F"; t.Bar = "#FFE8E8EB"; t.Tool = "#FFF5F5F7"; t.Field = "#FFE6E6EA"; t.FieldBorder = "#59FFFFFF"; t.TabSel = "#FFFFFFFF"; t.TabIdle = "#FFDEDEE2"; t.Panel = "#FFF7F7F9";
         }),
         With(DG("q-liquid", "Glass – Liquid", "Szkło o granatowym odcieniu", "#FF1B2A55", "#3b5aa8", "#7a6bb5", "#24487a", "#0d1736"), t =>
         {
-            t.Glass = true; t.Opaque = false; t.Fg = "#FFFFFFFF"; t.Bar = "#665A75B0"; t.Tool = "#524A66A6"; t.Field = "#40FFFFFF"; t.FieldBorder = "#59FFFFFF"; t.TabSel = "#59FFFFFF"; t.TabIdle = "#1FFFFFFF"; t.Panel = "#D9405788";
+            t.Glass = true; t.Opaque = false; t.Fg = "#FFFFFFFF"; t.Bar = "#70282A32"; t.Tool = "#5C32343D"; t.Field = "#2EFFFFFF"; t.FieldBorder = "#59FFFFFF"; t.TabSel = "#4DFFFFFF"; t.TabIdle = "#17FFFFFF"; t.Panel = "#F02A2C34";
         }),
         With(DG("glass-clear", "Szyba", "Prawie całkiem przezroczysty", "#FF1A2030", "#2f4fa0", "#5a2f9a", "#1f7a8a", "#10162a"), t =>
         {

@@ -14,7 +14,9 @@ partial class MainWindow
             if (on)
             {
                 island.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, "FieldBrush");
-                island.SetResourceReference(System.Windows.Controls.Border.BorderBrushProperty, "FieldBorderBrush");
+                // Jaśniejsza góra krawędzi daje wrażenie grubego szkła.
+                island.BorderBrush = new System.Windows.Media.LinearGradientBrush(
+                    System.Windows.Media.Color.FromArgb(170, 255, 255, 255), System.Windows.Media.Color.FromArgb(30, 255, 255, 255), 90);
             }
             else island.Background = null;
         }

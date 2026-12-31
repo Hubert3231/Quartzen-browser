@@ -88,7 +88,7 @@ public partial class MainWindow
             var title = cw.DocumentTitle;
             if (string.IsNullOrWhiteSpace(title) || title.StartsWith("https://gb.internal", StringComparison.OrdinalIgnoreCase)) title = tab.Private ? "Prywatna karta" : "Nowa karta";
             tab.TitleText.Text = title;
-            tab.Header.ToolTip = title;
+            SetTabPreview(tab, title);
             if (tab == _current) Title = title + (_privateWindow ? " – Prywatne" : "") + " – Quartzen";
         };
 

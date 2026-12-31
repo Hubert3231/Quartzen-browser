@@ -55,7 +55,7 @@ partial class MainWindow
             var hwnd = new WindowInteropHelper(win).Handle;
             DwmSetWindowAttribute(hwnd, 20, ref dark, sizeof(int));
             // Prawdziwe rozmycie w okienkach: tylko Windows 11 22H2+, inaczej zostaje pełne tło.
-            if (S.GlassAll && S.Transparency && Dwm.SetBackdrop(hwnd, dark == 1, 3) && HwndSource.FromHwnd(hwnd)?.CompositionTarget is { } target)
+            if ((S.GlassAll || S.UiStyle == "glass") && S.Transparency && Dwm.SetBackdrop(hwnd, dark == 1, 3) && HwndSource.FromHwnd(hwnd)?.CompositionTarget is { } target)
             {
                 target.BackgroundColor = Colors.Transparent;
                 win.Background = Brushes.Transparent;

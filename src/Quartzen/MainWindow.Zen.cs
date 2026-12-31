@@ -71,7 +71,7 @@ partial class MainWindow
         foreach (var (title, items) in new[]
         {
             ("Szumy", new[] { ("Biały", "white"), ("Różowy", "pink"), ("Brązowy", "brown") }),
-            ("Tony", new[] { ("174 Hz", "174"), ("432 Hz", "432"), ("528 Hz", "528") }),
+            ("Tony", new[] { ("40 Hz", "40"), ("136 Hz", "136"), ("174 Hz", "174"), ("285 Hz", "285"), ("396 Hz", "396"), ("417 Hz", "417"), ("432 Hz", "432"), ("528 Hz", "528"), ("639 Hz", "639"), ("741 Hz", "741"), ("852 Hz", "852"), ("963 Hz", "963") }),
         })
         {
             panel.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 8, 0, 8) });

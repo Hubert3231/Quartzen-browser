@@ -57,16 +57,59 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
         "#abg{display:none}#f,#q,#sg{border-radius:28px!important}.tile{border-radius:24px!important;backdrop-filter:blur(14px)}";
 
     // Menu z lewej w kształcie pływającej karty i wyszukiwarka-kapsuła.
-    private const string SettingsCss = "nav{top:16px!important;padding:18px 12px!important;border-radius:32px!important;border:1px solid rgba(128,128,128,.22);box-shadow:0 14px 40px rgba(0,0,0,.14)!important;backdrop-filter:blur(28px);gap:4px!important}" +
-        "nav h1{text-align:center;font-size:19px;margin:0 0 10px}" +
-        "nav a{border:0!important;border-radius:999px!important;padding:9px 16px!important;transition:transform .2s,background .2s}" +
-        "nav a:hover{transform:translateX(4px);background:rgba(128,128,128,.14)}" +
-        "#ssearch{height:44px;box-sizing:border-box;width:100%;border-radius:999px!important;padding:0 16px 0 44px!important;border:1px solid rgba(128,128,128,.28)!important;background:rgba(128,128,128,.12) url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/></svg>\") 15px center/18px no-repeat!important;margin-bottom:14px;transition:box-shadow .2s}" +
-        "#ssearch:focus{outline:0;box-shadow:0 0 0 4px rgba(10,132,255,.35)}" +
-        "section.panel{border-radius:32px!important;padding:28px 30px!important;margin-bottom:20px!important;border:1px solid rgba(128,128,128,.18)}";
+    private const string SettingsCss = "div:has(>nav){display:block!important;max-width:820px!important;margin:0 auto!important;padding:0 16px!important}" +
+        "nav{position:sticky!important;top:0!important;z-index:5;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:4px!important;max-height:none!important;border-radius:0 0 22px 22px!important;backdrop-filter:blur(30px) saturate(180%);margin-bottom:22px;padding:12px!important}" +
+        "nav h1{width:100%;text-align:center;font-size:14px;font-weight:600;margin:0 0 6px}#ssearch{width:260px;border-radius:999px!important;padding:8px 14px!important}" +
+        ".ng{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:4px}.ng>div{display:contents}" +
+        "nav a{border:0!important;border-radius:10px!important;padding:6px 12px!important;font-size:13px}" +
+        "main{width:100%!important;max-width:none!important}section.panel{border-radius:14px!important;padding:8px 22px 18px!important;margin-bottom:18px!important}";
+
+    // Strona startowa: duży lekki zegar, szklane kafelki i płynne wejście.
+    private const string NewTabPolishCss = "#clock{font-weight:200!important;font-size:clamp(72px,11vw,128px)!important;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 8px 40px rgba(0,0,0,.28)}" +
+        "#f{min-height:62px;border:1px solid rgba(255,255,255,.45)!important;border-radius:999px!important;backdrop-filter:blur(34px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 18px 50px rgba(0,0,0,.22)!important;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s}" +
+        "#f:focus-within{transform:scale(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 4px rgba(10,132,255,.35),0 24px 60px rgba(0,0,0,.28)!important}" +
+        ".tile{border:1px solid rgba(255,255,255,.35)!important;border-radius:28px!important;backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px rgba(0,0,0,.18)!important;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .35s!important}" +
+        ".tile:hover{transform:translateY(-8px) scale(1.05)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 26px 50px rgba(0,0,0,.3)!important}" +
+        ".tile:active{transform:scale(.95)!important}" +
+        ".lcard,.sg{border:1px solid rgba(255,255,255,.28)!important;border-radius:28px!important;backdrop-filter:blur(30px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 44px rgba(0,0,0,.2)!important}";
+    private const string NewTabMotionCss = "@keyframes qup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}" +
+        "#clock,#title,#f,#tiles,.wg{animation:qup .75s cubic-bezier(.2,.8,.2,1) backwards}" +
+        "#title{animation-delay:.05s}#f{animation-delay:.12s}#tiles{animation-delay:.2s}.wg{animation-delay:.28s}" +
+        "@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}";
+
+    private const string UiCss = "::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-button{display:none}" +
+        "::-webkit-scrollbar-thumb{background:rgba(128,128,128,.4);border-radius:99px;border:3px solid transparent;background-clip:content-box}" +
+        "select{appearance:none;border-radius:999px!important;padding:8px 34px 8px 16px!important;border:1px solid rgba(128,128,128,.3)!important;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%)!important;background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%!important;background-size:5px 5px!important;background-repeat:no-repeat!important}" +
+        "select option{background:Canvas;color:CanvasText}input,textarea,button{border-radius:14px}input[type=checkbox],input[type=radio],input[type=range]{accent-color:#0a84ff}";
+
+    // Deszcz lub śnieg na stronie startowej, tylko gdy widżet pogody pobiera dane.
+    private const string WeatherFxJs = @"(()=>{let on=false;const fetch0=window.fetch;
+function start(code){const rain=(code>=51&&code<=67)||(code>=80&&code<=82)||code>=95,snow=(code>=71&&code<=77)||code==85||code==86;
+if(on||(!rain&&!snow)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;on=true;
+const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(c);
+const g=c.getContext('2d'),p=Array.from({length:snow?110:140},()=>({x:Math.random(),y:Math.random(),v:.5+Math.random()}));let last=0;
+(function draw(t){requestAnimationFrame(draw);if(t-last<33)return;last=t;if(c.width!=innerWidth||c.height!=innerHeight){c.width=innerWidth;c.height=innerHeight}
+g.clearRect(0,0,c.width,c.height);g.fillStyle='rgba(255,255,255,.85)';g.strokeStyle='rgba(180,210,255,.55)';
+for(const d of p){d.y+=d.v*(snow?.003:.025);if(snow)d.x+=Math.sin(t/900+d.v*9)*.0006;if(d.y>1){d.y=0;d.x=Math.random()}const x=d.x*c.width,y=d.y*c.height;
+g.beginPath();if(snow){g.arc(x,y,d.v*2,0,7);g.fill()}else{g.moveTo(x,y);g.lineTo(x-2,y+d.v*14);g.stroke()}}})(0)}
+window.fetch=async(...a)=>{const r=await fetch0(...a);if(String(a[0]).includes('api.open-meteo.com/v1/forecast'))r.clone().json().then(j=>start(j.current.weather_code)).catch(()=>{});return r}})();
+";
+
+    // Ten sam krajobraz w kolorach poranka, dnia, wieczoru i nocy.
+    private static string TimeCss(int hour)
+    {
+        var colors = hour is >= 5 and < 10 ? new[] { "f7b58a", "ffe3c4", "b9a1b8", "3b3a62", "7d6a92", "4a4470" }
+            : hour is >= 10 and < 17 ? new[] { "4f9be8", "cfe9ff", "8fc3e8", "1d4e7a", "4f7fa8", "2a5a80" }
+            : hour is >= 17 and < 21 ? new[] { "4b3f8f", "ff9e7a", "b06c8c", "221b45", "5b3f72", "33265a" }
+            : new[] { "060b1f", "22345f", "1a2748", "03060f", "121c38", "0a1228" };
+        var from = new[] { "6f89b8", "e9c6cf", "8f93b4", "1c2b52", "485b88", "22345c" };
+        var css = GlassNewTabCss;
+        for (var i = 0; i < from.Length; i++) css = css.Replace("%23" + from[i], "%23" + colors[i]);
+        return css;
+    }
 
     private static string Render(string title, Settings s, string css, string body, string script, object data) =>
-        Shell.Replace("%%TITLE%%", title).Replace("%%VARS%%", Themes.CssVars(s)).Replace("%%CSS%%", s.UiStyle is "safari" or "glass" ? css + SafariCss : css)
+        Shell.Replace("%%TITLE%%", title).Replace("%%VARS%%", Themes.CssVars(s)).Replace("%%CSS%%", s.UiStyle is "safari" or "glass" ? css + SafariCss + UiCss : css + UiCss)
              .Replace("%%BODY%%", body).Replace("%%SCRIPT%%", script).Replace("%%DATA%%", JsonSerializer.Serialize(data));
 
     // ================= NOWA KARTA =================
@@ -591,7 +634,7 @@ wedit.onclick=e=>{e.preventDefault();editing=!editing;drawW();};
 if(!D.ShowWidgets)wedit.style.display='none';
 drawW();
 """;
-        return Render("Nowa karta", s, s.UiStyle == "glass" ? css + GlassNewTabCss : css, body, script, data);
+        return Render("Nowa karta", s, (s.TimeWallpaper ? css + TimeCss(DateTime.Now.Hour) : s.UiStyle == "glass" && s.Wallpaper == "theme" ? css + GlassNewTabCss : css) + NewTabPolishCss + (s.Animations ? NewTabMotionCss : ""), body, (s.Animations ? WeatherFxJs : "") + script, data);
     }
 
     // ================= USTAWIENIA =================
@@ -824,6 +867,8 @@ main.append(
   el('div',{class:'t'},'Styl interfejsu'),styleCards(),el('div',{class:'t'},'Motyw'),el('div',{id:'themeBox'},themeCards()),
   el('div',{class:'t'},'Kształt kart'),tabCards(),
   el('div',{class:'t'},'Ikony w aplikacji'),iconCards(),
+  el('div',{class:'t'},'Tapeta'),
+  row('Zmienia się z porą dnia','Krajobraz na stronie nowej karty. Zastępuje wybraną tapetę.',toggle('TimeWallpaper')),
   el('div',{class:'t'},'Moje kompozycje'),
   row('Zapisz obecny wygląd','Styl, motyw, kolor, tapeta i szkło.',btn('Zapisz…',()=>post({t:'look-save'}))),
   ...(S.Looks||[]).map((l,i)=>row(l.Name,'',el('div',{},btn('Użyj',()=>post({t:'look-apply',i:i})),btn('Usuń',()=>post({t:'look-del',i:i}))))),
@@ -1061,6 +1106,7 @@ function row(l,d,c){return el('div',{class:'row'},el('div',{},el('div',{},l),d?e
 const steps=[
  ()=>el('div',{class:'step hero'},el('img',{src:'https://gb.internal/logo.png'}),el('h2',{},'Witaj w Quartzen'),el('p',{},'Szybka, szklana przeglądarka z blokerem reklam, grupami kart i tłumaczem stron. Ustawimy kilka rzeczy w minutę.'),
   el('div',{class:'chips'},['Bloker reklam','Grupy kart','Tłumacz stron','Czytnik PDF','Komunikatory','Zakładki z folderami'].map(x=>el('span',{class:'chip'},x)))),
+ ()=>el('div',{class:'step'},el('h2',{},'Styl i tapeta'),el('p',{},'Jak ma wyglądać przeglądarka?'),el('div',{class:'cards'},[['glass','Glass'],['safari','Safari'],['classic','Klasyczny'],['float','Float']].map(([id,n])=>{const c=el('div',{class:'card st'+(S.UiStyle===id?' sel':'')},el('div',{class:'cn'},n));c.onclick=()=>{S.UiStyle=id;set('UiStyle',id);pick('.st',c);};return c;})),el('div',{class:'cards'},[[false,'Tapeta z motywu'],[true,'Tapeta według pory dnia']].map(([v,n])=>{const c=el('div',{class:'card wp'+(!!S.TimeWallpaper===v?' sel':'')},el('div',{class:'cn'},n));c.onclick=()=>{S.TimeWallpaper=v;set('TimeWallpaper',v);if(!v){S.Wallpaper='theme';set('Wallpaper','theme');}pick('.wp',c);};return c;}))),
  ()=>el('div',{class:'step'},el('h2',{},'Wybierz motyw'),el('p',{},'Zawsze możesz go zmienić w ustawieniach.'),el('div',{class:'cards'},D.themes.map(t=>{const c=el('div',{class:'card tc'+(S.Theme===t.Id?' sel':'')},el('div',{class:'prev',style:'background:'+t.Grad},el('i'),el('u')),el('div',{class:'cn'},t.Name),el('div',{class:'cs'},t.Sub));c.onclick=()=>{set('Theme',t.Id);pick('.tc',c);};return c;}))),
  ()=>{const sel=ddl(D.engines.map(e=>[e.id,e.name]),S.Search,v=>set('Search',v));
   const st=[['round','Okrągłe','16px'],['semi','Półkwadratowe','5px'],['classic','Klasyczne','9px 9px 0 0']];

@@ -144,7 +144,13 @@ partial class MainWindow
             foreach (var group in found.GroupBy(l => l.Origin).OrderBy(g => g.Key))
             {
                 var rows = new StackPanel();
-                rows.Children.Add(new TextBlock { Text = group.Key.Replace("https://", ""), FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 4) });
+                var site = group.Key.Replace("https://", "").Replace("www.", "");
+                var tile = new Border { Width = 36, Height = 36, CornerRadius = new CornerRadius(11), Margin = new Thickness(0, 0, 10, 0), Child = new TextBlock { Text = site[..1].ToUpperInvariant(), Foreground = Brushes.White, FontSize = 17, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
+                tile.SetResourceReference(Border.BackgroundProperty, "AccentBrush");
+                var head = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 6) };
+                head.Children.Add(tile);
+                head.Children.Add(new TextBlock { Text = site, FontSize = 15, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
+                rows.Children.Add(head);
                 foreach (var login in group) rows.Children.Add(Row(login));
                 var card = new Border { CornerRadius = new CornerRadius(12), BorderThickness = new Thickness(1), Padding = new Thickness(12, 8, 12, 8), Margin = new Thickness(0, 0, 4, 8), Child = rows };
                 card.SetResourceReference(Border.BackgroundProperty, "FieldBrush");

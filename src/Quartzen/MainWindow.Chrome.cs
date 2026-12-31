@@ -61,7 +61,7 @@ public partial class MainWindow
         r["PressBrush"] = Themes.Brush(t.Press);
         r["TabSelBrush"] = Themes.Brush(t.TabSel, f);
         r["TabIdleBrush"] = Themes.Brush(t.TabIdle, f);
-        r["PanelBrush"] = Themes.Brush(t.Panel, S.GlassAll && S.Transparency && !t.Opaque ? 0.82 : 1.0);
+        r["PanelBrush"] = Themes.Brush(t.Panel, (S.GlassAll || S.UiStyle == "glass") && S.Transparency && !t.Opaque ? 0.9 : 1.0);
         r["AccentBrush"] = Themes.Brush(S.Accent);
         r["WindowBrush"] = Themes.Brush(t.Win);
     }
@@ -717,7 +717,7 @@ public partial class MainWindow
             dock.Children.Add(h);
         }
         dock.Children.Add(tb);
-        var row = new Border { Padding = new Thickness(12, 8, 12, 8), CornerRadius = new CornerRadius(9), Background = Brushes.Transparent, Cursor = Cursors.Hand, Child = dock };
+        var row = new Border { Padding = new Thickness(12, 8, 12, 8), CornerRadius = new CornerRadius(12), Background = Brushes.Transparent, Cursor = Cursors.Hand, Child = dock };
         row.MouseEnter += (_, _) => row.Background = (Brush)Application.Current.Resources["HoverBrush"];
         row.MouseLeave += (_, _) => row.Background = Brushes.Transparent;
         row.MouseLeftButtonUp += (_, _) => { popup.IsOpen = false; action(); };
@@ -823,6 +823,7 @@ public partial class MainWindow
         {
             MenuRow(S.GlassAll ? "Szkło wszędzie: wł." : "Szkło wszędzie: wył.", "", ToggleGlassAll, popup),
             MenuRow("Pokaż/ukryj przestrzenie", "", ToggleWorkspaces, popup),
+            MenuRow("Samouczek", "", () => _ = AddTabAsync("gb://welcome"), popup),
         }));
         stack.Children.Add(MenuSep());
         stack.Children.Add(MenuSection("Strona", false, new UIElement[]
@@ -867,6 +868,7 @@ public partial class MainWindow
         };
         card.SetResourceReference(Border.BackgroundProperty, "PanelBrush");
         card.SetResourceReference(Border.BorderBrushProperty, "FieldBorderBrush");
+        if (S.UiStyle == "glass") GlassCard(card);
         popup.Child = card;
         PlaceSidePopup(popup, 324, MenuBtn);
         popup.IsOpen = true;
@@ -1079,12 +1081,22 @@ public partial class MainWindow
 
     private void OpenLocalFile()
     {
-        var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "PDF i strony|*.pdf;*.html;*.htm;*.svg;*.png;*.jpg;*.jpeg;*.gif;*.webp|Wszystkie pliki|*.*", Title = "Otwórz plik" };
+        var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "Obsługiwane pliki|*.mp3;*.m4a;*.wav;*.ogg;*.flac;*.mp4;*.webm;*.pdf;*.html;*.htm;*.svg;*.png;*.jpg;*.jpeg;*.gif;*.webp|Wszystkie pliki|*.*", Title = "Otwórz plik" };
         if (dlg.ShowDialog(this) != true) return;
         _ = AddTabAsync(new Uri(dlg.FileName).AbsoluteUri);
     }
 
-    private void ShowAbout() => new AboutWindow(S, _env?.BrowserVersionString ?? "brak") { Owner = this }.ShowDialog();
+    private void ShowAbout()
+    {
+        var about = new AboutWindow(S, _env?.BrowserVersionString ?? "brak") { Owner = this };
+        if ((S.GlassAll || S.UiStyle == "glass") && S.Transparency && about.Content is System.Windows.Controls.Border { Background: { } fill } card)
+        {
+            var glass = fill.Clone();
+            glass.Opacity = 0.84;
+            card.Background = glass;
+        }
+        about.ShowDialog();
+    }
 
     /// <summary>Pyta o zgodę dla strony. Zwraca „allow”, „deny” albo „later”.</summary>
     private string AskPermission(string host, string what)

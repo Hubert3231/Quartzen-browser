@@ -98,6 +98,7 @@ internal sealed class Settings
     public bool GlassSeen { get; set; }
     public bool NavCollapsed { get; set; }
     public bool DarkAll { get; set; }
+    public bool TimeWallpaper { get; set; }
     public List<Look> Looks { get; set; } = new();
     public bool Transparency { get; set; } = true;       // szkło w każdym motywie
     public int GlassDim { get; set; } = 15;             // przyciemnienie szkła 0-100
